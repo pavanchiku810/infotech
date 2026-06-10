@@ -1,0 +1,56 @@
+.interactive-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  transition: opacity 0.1s ease;
+  will-change: transform, opacity;
+}
+
+.shape-circle {
+  border-radius: 50%;
+  border: 2px solid rgba(30, 58, 138, 0.5);
+  background: rgba(30, 58, 138, 0.06);
+  box-shadow: 0 0 60px rgba(30, 58, 138, 0.1), inset 0 0 60px rgba(30, 58, 138, 0.04);
+}
+
+.shape-triangle {
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  background: rgba(30, 58, 138, 0.12);
+  border: none;
+  filter: drop-shadow(0 0 30px rgba(30, 58, 138, 0.18));
+}
+
+.shape-cube {
+  border: 2px solid rgba(30, 58, 138, 0.4);
+  background: rgba(30, 58, 138, 0.03);
+  border-radius: 8px;
+  box-shadow:
+    0 0 50px rgba(30, 58, 138, 0.08),
+    inset 0 0 50px rgba(30, 58, 138, 0.03);
+}
+
+.shape-cube::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: rgba(30, 58, 138, 0.15);
+}
+
+.shape-cube::after {
+  content: '';
+  position: absolute;
+  bottom: 10%;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: rgba(30, 58, 138, 0.15);
+}

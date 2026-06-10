@@ -1,0 +1,355 @@
+/* --- Base Architecture Core Setup --- */
+.section-deep {
+  /* background-color: #ffffff; */
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden; 
+}
+
+.section-pad-lg {
+  padding: 80px 20px;
+}
+
+.content-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* --- Section Header Layout --- */
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-header__title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1c3d72;
+  margin: 0 0 12px 0;
+}
+
+.section-header__sub {
+  font-size: 1.1rem;
+  color: #4b5563;
+  margin: 0;
+}
+
+.section-header .highlight {
+  color: #f98c2c;
+}
+
+/* ==========================================================================
+   AUTO-COUPLING DOUBLE SCROLL SYSTEM LAYOUT
+   ========================================================================== */
+.hub-sync-layout {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+  margin-bottom: 60px;
+}
+
+/* Left controls panel box now scroll confined for dual interaction track */
+.hub-cards-panel.scroll-engine-container {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-height: 500px; /* Lock max height so external container scrolls independently */
+  overflow-y: scroll;
+  padding-right: 10px;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: thin;
+}
+
+.synced-card-node {
+  scroll-snap-align: start;
+  border-left: 5px solid #cbd5e1 !important;
+  border-color: #e2e8f0;
+  border-radius: 0 18px 18px 0;
+  cursor: pointer;
+  min-height: 200px;
+  box-sizing: border-box;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.node-active {
+  border-color: var(--node-accent) !important;
+  border-left-color: var(--node-accent) !important;
+  background: #ffffff;
+  transform: scale(0.99) translateX(4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Right Side Sticky Frame wrapper track */
+.hub-laptop-view-wrapper {
+  flex: 1;
+  position: sticky;
+  top: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sticky-laptop-container {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+}
+
+.laptop-hardware-frame {
+  position: relative;
+  width: 100%;
+  z-index: 5;
+}
+
+.hardware-shell {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 30px 60px rgba(15, 23, 42, 0.2));
+}
+
+/* ==========================================================================
+   LAPTOP DYNAMIC SCREEN SIMULATION RACK
+   ========================================================================== */
+.laptop-screen-glass-window {
+  position: absolute;
+  top: 7.5%;
+  left: 12.8%;
+  width: 74.4%;
+  height: 74%;
+  background: #0f172a; /* Tech Dark Theme inside browser matrix */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+  border-radius: 2px;
+}
+
+/* Browser Header simulator mockup block */
+.dashboard-os-header {
+  background: #1e293b;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #334155;
+  border-left: 3px solid #cbd5e1;
+  transition: border-color 0.3s;
+}
+
+.os-window-dots {
+  display: flex;
+  gap: 4px;
+}
+.os-window-dots span {
+  width: 5px;
+  height: 5px;
+  background: #475569;
+  border-radius: 50%;
+}
+
+.os-address-bar {
+  background: #0f172a;
+  font-size: 8px;
+  color: #94a3b8;
+  padding: 3px 12px;
+  border-radius: 4px;
+  flex: 1;
+  font-family: monospace;
+}
+
+/* DYNAMIC COUPLED INTERNAL SCROLLWAY CONTAINER */
+.dashboard-screen-scroll-container {
+  padding: 12px;
+  flex: 1;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none; /* Strip off standard layout scrollbars */
+}
+
+.dashboard-screen-scroll-container::-webkit-scrollbar {
+  display: none; /* Webkit browser visibility layer wipeout */
+}
+
+/* Internal Live View row items inside viewport console */
+.laptop-screen-feed-item {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 14px;
+  min-height: 125px; /* Perfect math calculation block spacing alignment */
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.35;
+  transform: scale(0.95);
+}
+
+.feed-item-focused {
+  opacity: 1;
+  transform: scale(1);
+  background: #1e293b;
+  border-color: var(--item-accent);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.feed-header-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.feed-live-dot {
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+}
+
+.feed-item-title {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.feed-item-stat {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.feed-item-log {
+  font-size: 8.5px;
+  color: #10b981;
+  margin: 0 0 10px 0;
+  font-weight: 500;
+}
+
+.feed-chart-bar-container {
+  width: 100%;
+  height: 4px;
+  background: #0f172a;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.feed-chart-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.35s ease-in-out;
+}
+
+/* Static bottom console navbar bar inside mockup frame */
+.laptop-internal-navbar {
+  background: #1e293b;
+  padding: 6px 14px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #334155;
+  font-size: 8px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.hardware-ambient-glow {
+  position: absolute;
+  top: 25%;
+  left: 10%;
+  width: 80%;
+  height: 65%;
+  z-index: 1;
+  filter: blur(45px);
+  transition: background 0.4s ease;
+}
+
+/* --- Card Engineering Profiles --- */
+.pr-card { 
+  padding: 20px; 
+  background: #FFFFFF; 
+  border: 1px solid #F98C2C; 
+  display: flex; 
+  flex-direction: column; 
+}
+
+.pr-card-inner { 
+  display: grid; 
+  grid-template-columns: 1.2fr 1fr; 
+  gap: 12px; 
+  align-items: start; 
+  flex: 1; 
+}
+
+.pr-info { display: flex; flex-direction: column; }
+.pr-icon-wrap { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.pr-name { font-size: 16px; font-weight: 700; margin: 0 0 4px; color: #1C3D72; }
+.pr-tagline { font-size: 11px; font-weight: 600; margin: 0 0 6px; }
+.pr-desc { color: #4B5563; font-size: 11px; line-height: 1.4; margin: 0; }
+
+.preview-box { border-radius: 12px; height: 100px; overflow: hidden; position: relative; background: #F9FAFB; border: 1px solid #E5E7EB; }
+.preview-social { padding: 6px; font-size: 8px; color: #4B5563; }
+.preview-badge { background: #F83A3A; border-radius: 4px; padding: 2px 4px; margin-bottom: 4px; color: #FFFFFF; font-weight: 600; font-size: 7px; width: max-content;}
+.preview-photo { width: 100%; height: 35px; background: #E5E7EB; border-radius: 4px; margin-bottom: 4px; }
+.preview-voice { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 4px; }
+.preview-label { font-size: 9px; color: #4B5563; }
+.preview-call { font-size: 8px; }
+.preview-intel { padding: 6px; font-size: 7px; color: #4B5563; }
+.preview-row { display: flex; justify-content: space-between; margin-bottom: 2px; color: #6B7280; }
+.preview-bar { width: 100%; height: 3px; background: #E5E7EB; border-radius: 2px; margin-top: 4px; }
+.preview-bar-fill { height: 100%; border-radius: 2px; }
+.preview-leads { padding: 6px; font-size: 7px; color: #4B5563; }
+
+.pr-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-top: 1px solid #E5E7EB; padding-top: 12px; margin-top: 14px; }
+.pr-metric-label { font-size: 10px; color: #6B7280; font-weight: 500; }
+.pr-metric-value { font-size: 13px; font-weight: 700; color: #1C3D72; margin-top: 2px; }
+
+/* --- Footer Module --- */
+.pr-footer { 
+  background: linear-gradient(135deg, rgba(248,58,58,0.04), rgba(249,140,44,0.08) 50%, rgba(248,58,58,0.04)); 
+  border: 1px solid #F98C2C; 
+  border-radius: 18px; 
+  padding: 20px 32px; 
+  display: flex; 
+  flex-wrap: wrap; 
+  justify-content: space-between; 
+  align-items: center; 
+  gap: 20px; 
+}
+
+.pr-footer-left { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; color: #1C3D72; }
+.pr-footer-badges { display: flex; gap: 32px; flex-wrap: wrap; }
+.pr-footer-badges span { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4B5563; }
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 968px) {
+  .hub-sync-layout {
+    flex-direction: column-reverse;
+    gap: 35px;
+  }
+  .hub-cards-panel.scroll-engine-container {
+    max-height: none;
+    overflow-y: visible;
+    width: 100%;
+  }
+  .hub-laptop-view-wrapper {
+    position: relative;
+    top: 0;
+    width: 100%;
+  }
+  .sticky-laptop-container {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}

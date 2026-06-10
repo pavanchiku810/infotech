@@ -1,0 +1,226 @@
+/* --- Global & Clean Setup --- */
+.hero-container {
+  /* Deep Dark Space Background */
+  color: #ef4444; /* Pure Red Theme */
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Header Outer Section */
+.hero-section {
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 50px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Wrapper to hold elements one after another vertically centered */
+.alignment-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Horizontally center saare elements ko karega */
+  text-align: center;
+  width: 100%;
+  gap: 15px; /* Har line ke beech me perfect space */
+  margin-top: 30px; 
+}
+
+/* Line 1: Bold Text Styling */
+.bold-text {
+  font-size: 2.6rem;
+  font-weight: 800; 
+  color: #1c3d72; /* Pure Red Theme */
+  margin: 0;
+}
+
+/* Line 2: Vertical Sliding Container underneath */
+.sliding-container.vertical-slide {
+  display: block; 
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  height: 55px; /* Text height area */
+  overflow: hidden;
+}
+
+.vertical-slide .highlight {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  color: #f98c2c; /* Pure Red Theme */
+  font-weight: 800;
+  font-size: 2.6rem; /* Match with main heading size */
+  opacity: 0;
+  transform: translateY(100%); 
+  animation: slideBottomTop 8s infinite ease-in-out;
+  text-align: center;
+}
+
+/* 2-2 Second Delay Gap */
+.vertical-slide .highlight:nth-child(1) { animation-delay: 0s; }
+.vertical-slide .highlight:nth-child(2) { animation-delay: 2s; }
+.vertical-slide .highlight:nth-child(3) { animation-delay: 4s; }
+.vertical-slide .highlight:nth-child(4) { animation-delay: 6s; }
+
+/* Vertical Smooth Animation */
+@keyframes slideBottomTop {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  3%, 22% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  25%, 100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+/* Line 3: Subtitle Centered Exactly at bottom */
+.subtitle {
+  font-size: 1.1rem;
+  color: #64748b; /* Soft Muted Gray */
+  margin: 0;
+}
+
+/* --- Horizontal Scroll Rows (Group-by-Group / No Scrollbar Line) --- */
+.cards-section {
+  width: 100%;
+  max-width: 880px; /* Exact 3 cards + gaps ka width size */
+  margin-bottom: 40px;
+  overflow-x: auto; 
+  padding-bottom: 12px;
+  scrollbar-width: none; /* Firefox line hide */
+  
+  /* Page-by-page tracking snap feature */
+  scroll-snap-type: x mandatory; 
+  scroll-behavior: smooth;
+}
+
+.cards-section::-webkit-scrollbar {
+  display: none; /* Chrome/Safari line hide */
+}
+
+/* Tracks layout track in linear chain */
+.cards-wrapper-track {
+  display: flex;
+  width: max-content;
+}
+
+/* 3 Cards Container Group */
+.cards-group {
+  display: grid;
+  grid-template-columns: repeat(3, 280px); /* 3 cards fixed structure */
+  gap: 20px;
+  width: 880px; 
+  flex-shrink: 0;
+  justify-content: center;
+  
+  /* Pure group ko screen ke center me auto lock karega */
+  scroll-snap-align: center; 
+}
+
+/* --- Clean Simple Card Design (No BG colors or extra borders) --- */
+.animated-card {
+  background: transparent;
+  width: 280px;
+}
+
+.card-inner {
+  padding: 10px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  text-align: center;
+}
+
+/* --- Big Icon Setup & Hover 360° Smooth Rotation --- */
+.card-icon {
+  color: #ef4444; 
+  margin-bottom: 14px;
+  display: inline-flex;
+  cursor: pointer;
+  
+  /* Smooth single spin transition */
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+/* Jab cursor exact icon par aayega, tabhi yeh 360 degree ghoomege */
+.card-icon:hover {
+  transform: rotate(360deg); 
+}
+
+.card-icon svg {
+  width: 36px !important;  
+  height: 36px !important;
+}
+
+/* Card Typography */
+.card-inner h3 {
+  font-size: 1.1rem;
+  color: #1c3d72;
+  margin: 0 0 4px 0;
+  font-weight: 700;
+}
+
+.card-inner p {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* --- Free Demo Button --- */
+.cta-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.demo-btn {
+  background-color: #f98c2c;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.demo-btn:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 900px) {
+  .cards-section {
+    max-width: 580px; /* 2 cards viewport adjust */
+  }
+  .cards-group {
+    grid-template-columns: repeat(3, 260px);
+    width: 820px; 
+  }
+  .animated-card {
+    width: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .bold-text, .vertical-slide .highlight { font-size: 2rem; }
+  .sliding-container.vertical-slide { height: 45px; }
+  .cards-section {
+    max-width: 280px; /* Mobile par singular focus layout */
+  }
+}
